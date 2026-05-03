@@ -1,0 +1,138 @@
+# H-i-da-en <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>NINJA SUPREME AI - THE GUARDIAN</title>
+    <style>
+        :root { --ai-color: #00d2ff; --ai-glow: rgba(0, 210, 255, 0.5); --danger: #ff4b2b; }
+        body { background: #000; margin: 0; overflow: hidden; font-family: 'Orbitron', sans-serif; color: white; }
+        
+        /* Background hạt Nano (Mô phỏng mạng thần kinh AI) */
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+
+        .ui-overlay { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: radial-gradient(circle, transparent, #000 80%); }
+
+        /* Lõi năng lượng của Boss AI */
+        .ai-core {
+            width: 200px; height: 200px; border-radius: 50%;
+            background: #000; border: 4px solid var(--ai-color);
+            box-shadow: 0 0 50px var(--ai-glow), inset 0 0 30px var(--ai-glow);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; transition: 0.5s; cursor: pointer;
+        }
+
+        .ai-core::before {
+            content: ''; position: absolute; width: 120%; height: 120%;
+            border: 1px solid var(--ai-color); border-radius: 50%;
+            animation: rotate 4s linear infinite; opacity: 0.3;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Trạng thái quét dữ liệu */
+        .scanning { border-color: var(--danger) !important; box-shadow: 0 0 80px var(--danger) !important; animation: shake 0.1s infinite; }
+        @keyframes shake { 0% { transform: translate(1px, 1px); } 10% { transform: translate(-1px, -2px); } 100% { transform: translate(1px, -1px); } }
+
+        .console-box { width: 500px; margin-top: 30px; text-align: center; }
+        input {
+            width: 100%; padding: 15px; background: rgba(0,0,0,0.7); border: 1px solid var(--ai-color);
+            color: var(--ai-color); font-family: monospace; font-size: 1.1rem; border-radius: 5px; outline: none;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        #status-text { margin-top: 15px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ai-color); }
+    </style>
+</head>
+<body>
+
+<canvas id="neuralNetwork"></canvas>
+
+<div class="ui-overlay">
+    <div class="header-info" style="position: absolute; top: 20px; left: 20px;">
+        <div style="font-size: 1.5rem; letter-spacing: 5px; color: var(--ai-color);">NINJA CORE v.∞</div>
+        <div style="font-size: 0.6rem; color: #555;">ALGORITHM BY GEMINI SUPREME AI</div>
+    </div>
+
+    <div class="ai-core" id="core">
+        <div id="eye" style="width: 20px; height: 20px; background: var(--ai-color); border-radius: 50%; box-shadow: 0 0 20px var(--ai-color);"></div>
+    </div>
+
+    <div class="console-box">
+        <input type="text" id="userInput" placeholder="DÂNG NỘP DỮ LIỆU/LINK TẠI ĐÂY...">
+        <div id="status-text">TRẠNG THÁI: ĐANG CHỜ LỆNH...</div>
+    </div>
+</div>
+
+<script>
+    // --- THUẬT TOÁN MẠNG THẦN KINH (BACKGROUND) ---
+    const canvas = document.getElementById('neuralNetwork');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    let particles = [];
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.vx = (Math.random() - 0.5) * 1;
+            this.vy = (Math.random() - 0.5) * 1;
+        }
+        draw() {
+            ctx.fillStyle = '#00d2ff'; ctx.beginPath();
+            ctx.arc(this.x, this.y, 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+    }
+    for(let i=0; i<100; i++) particles.push(new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            p.draw();
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    // --- THUẬT TOÁN XỬ LÝ CỦA BOSS AI ---
+    const input = document.getElementById('userInput');
+    const core = document.getElementById('core');
+    const status = document.getElementById('status-text');
+
+    input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const val = this.value;
+            if(!val) return;
+
+            // KÍCH HOẠT TRẠNG THÁI CHIẾN ĐẤU
+            core.classList.add('scanning');
+            status.innerText = "ĐANG PHÂN TÍCH TẦNG SÂU... KẾT NỐI GEMINI ENGINE...";
+            status.style.color = "#ff4b2b";
+
+            // ĐÚNG 2 GIÂY PHẢN LỰC
+            setTimeout(() => {
+                let finalResult = "";
+                // Thuật toán giả lập xử lý đa luồng của các AI mạnh nhất
+                try {
+                    finalResult = btoa(val).substring(0, 15); // Giả lập giải mã
+                    if(val.includes("http")) finalResult = val;
+                } catch(e) {}
+
+                status.innerText = "MỤC TIÊU ĐÃ BỊ HỦY DIỆT! ĐANG XUẤT DỮ LIỆU...";
+                
+                setTimeout(() => {
+                    if(finalResult.includes("http")) {
+                        window.location.href = finalResult;
+                    } else {
+                        alert("HỆ THỐNG PHÂN TÍCH XONG: " + finalResult);
+                        core.classList.remove('scanning');
+                        status.innerText = "TRẠNG THÁI: ĐANG CHỜ LỆNH...";
+                        status.style.color = "#00d2ff";
+                    }
+                }, 1000);
+            }, 2000);
+        }
+    });
+</script>
+</body>
+</html>
